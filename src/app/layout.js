@@ -1,5 +1,6 @@
 import { Inter, Lexend } from 'next/font/google';
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
+import Script from 'next/script';
 import 'lenis/dist/lenis.css';
 import './globals.css';
 import SmoothScroll from '@/components/SmoothScroll';
@@ -9,7 +10,7 @@ import JsonLd from '@/components/JsonLd';
 import LeadTracking from '@/components/LeadTracking';
 import { siteSchema } from '@/lib/schema';
 import { getBillingPlans } from '@/lib/billing';
-import { SITE_URL, PARENT_URL, BRAND, SEO, DEMO, OG_BASE, GA_ID, GTM_ID } from '@/content/site';
+import { SITE_URL, PARENT_URL, BRAND, SEO, DEMO, OG_BASE, GA_ID, GTM_ID, SUPERMIA_BOT_CODE, SUPERMIA_WIDGET_SRC } from '@/content/site';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const lexend = Lexend({ subsets: ['latin'], variable: '--font-lexend', display: 'swap' });
@@ -62,6 +63,12 @@ export default function RootLayout({ children }) {
         </SmoothScroll>
         <SiteSchema />
         <LeadTracking />
+        {/* SuperMIA chat widget. The bot code is set first (afterInteractive runs before lazyOnload), then
+            builder.js loads in idle time after the page has finished loading, so it never delays the LCP. */}
+        <Script id="supermia-bot-code" strategy="afterInteractive">
+          {`window.botCode = ${JSON.stringify(SUPERMIA_BOT_CODE)};`}
+        </Script>
+        <Script id="supermia-widget" src={SUPERMIA_WIDGET_SRC} data-bot-code={SUPERMIA_BOT_CODE} strategy="lazyOnload" />
       </body>
       {process.env.NODE_ENV === 'production' && <GoogleAnalytics gaId={GA_ID} />}
     </html>

@@ -183,6 +183,21 @@
   z-index: 1;
 }
 
+/* SuperMIA chat widget (styles injected by builder.js). Below 768px the gold sticky CTA fills the bottom
+   80px and the demo preview sits above it on the right, so the launcher moves to the left, above the CTA,
+   and the open panel is capped to fit the screen. "html body" outranks the widget's own single-class rules. */
+@media (max-width: 767px) {
+  html body .mia-widget-root {
+    bottom: 92px;
+    left: 12px;
+    right: auto;
+    align-items: flex-start;
+  }
+  html body .mia-widget-iframe-container {
+    height: min(560px, calc(100dvh - 176px));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

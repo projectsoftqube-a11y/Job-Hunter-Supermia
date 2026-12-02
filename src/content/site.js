@@ -20,6 +20,9 @@ export const GA_ID = 'G-DC7KCBY4XD';
 // Google Tag Manager container (public). GA4 stays on gtag.js above, so the container must not also hold a
 // GA4 Google tag for GA_ID, or every page view is counted twice.
 export const GTM_ID = 'GTM-PCMC5P48';
+// SuperMIA chat widget (public bot code, loaded by builder.js in the root layout)
+export const SUPERMIA_BOT_CODE = 'ZU9FVKP';
+export const SUPERMIA_WIDGET_SRC = 'https://alpha.supermia.ai/builder.js';
 
 // How search engines should name the product and its publisher
 export const BRAND = {
